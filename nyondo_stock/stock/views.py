@@ -7,7 +7,7 @@ from django.db import models
 
 
 def role_required(roles):
-    """Decorator to restrict views by user role."""
+    """Decorator here Iam trying to restrict views by user role."""
     def decorator(view_func):
         def wrapper(request, *args, **kwargs):
             if not hasattr(request.user, 'profile'):
@@ -22,7 +22,7 @@ def role_required(roles):
     return decorator
 
 
-# ─── Category Views ───────────────────────────────────────────
+# Category Views 
 
 @role_required(['store_manager', 'admin'])
 def category_list(request):
@@ -48,7 +48,7 @@ def category_delete(request, pk):
     return redirect('category_list')
 
 
-# ─── Product Views ─────────────────────────────────────────────
+#  Product Views 
 
 @login_required
 def product_list(request):

@@ -342,7 +342,6 @@ label, .form-label {
     color: var(--text-muted-alt); /* High contrast light layout text */
     font-size: 0.88rem;
     font-weight: 600;
-    margin: 0;
 }
 
 .revenue-text {

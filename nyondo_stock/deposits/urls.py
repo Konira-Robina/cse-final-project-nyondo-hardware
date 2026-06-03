@@ -11,4 +11,5 @@ urlpatterns = [
     path('deposit/<int:pk>/receipt/', views.deposit_receipt, name='deposit_receipt'),
     path('deposit/<int:deposit_pk>/pickup/', views.goods_pickup, name='goods_pickup'),
     path('deposit/<int:pk>/deposit_receipt/print/', views.deposit_receipt_print, name='deposit_receipt_print'),
-]
+    path('deposit/<int:pk>/edit/', views.deposit_record_edit, name='deposit_record_edit'),
+    ]

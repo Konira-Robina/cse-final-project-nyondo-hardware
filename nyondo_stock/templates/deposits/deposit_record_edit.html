@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% block title %}Edit Deposit Record — NyondoStock{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold mb-0">
+                <i class="fa-solid fa-pen me-2"></i>
+                Edit Deposit Record
+            </h4>
+            <a href="{% url 'customer_detail' deposit.customer.pk %}"
+               class="btn btn-outline-secondary">
+                <i class="fa-solid fa-arrow-left me-1"></i> Back
+            </a>
+        </div>
+
+        <!-- Deposit summary -->
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex align-items-center gap-3">
+                    <div style="width:44px; height:44px;
+                                border-radius:10px;
+                                background:#060B29;
+                                color:#FEF3C7;
+                                display:flex;
+                                align-items:center;
+                                justify-content:center;
+                                font-size:1.1rem;
+                                flex-shrink:0;">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold">
+                            {{ deposit.customer.full_name }}
+                        </div>
+                        <small class="text-muted">
+                            {{ deposit.receipt_number }} ·
+                            {{ deposit.payment_date|date:"d M Y" }}
+                        </small>
+                    </div>
+                </div>
+
+                <div class="row g-2 mt-3"
+                     style="font-size:0.85rem;">
+                    <div class="col-6">
+                        <span class="text-muted">Amount Paid:</span>
+                        <strong class="ms-1 text-success">
+                            UGX {{ deposit.amount_paid|floatformat:0 }}
+                        </strong>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted">Current Target:</span>
+                        <strong class="ms-1">
+                            UGX {{ deposit.target_amount|floatformat:0 }}
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning py-2 mt-3 mb-0"
+                     style="font-size:0.82rem;">
+                    <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                    Changing the product or quantity will
+                    recalculate the target amount automatically.
+                    The amount already paid cannot be changed here.
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <i class="fa-solid fa-pen me-2"></i> Edit Details
+            </div>
+            <div class="card-body">
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger py-2 mb-3">
+                        {% for error in form.non_field_errors %}
+                        <div>
+                            <i class="fa-solid fa-circle-exclamation me-1"></i>
+                            {{ error }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Product <span class="text-danger">*</span>
+                        </label>
+                        <select name="product"
+                                class="form-select {% if form.product.errors %}is-invalid{% endif %}">
+                            <option value="">— Select product —</option>
+                            {% for p in form.fields.product.queryset %}
+                            <option value="{{ p.pk }}"
+                                {% if form.product.value|stringformat:'s' == p.pk|stringformat:'s' %}
+                                selected{% endif %}>
+                                {{ p.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        {% if form.product.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.product.errors.0 }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Target Quantity
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input type="number"
+                               name="target_quantity"
+                               value="{{ form.target_quantity.value|default:'' }}"
+                               min="1"
+                               class="form-control {% if form.target_quantity.errors %}is-invalid{% endif %}">
+                        {% if form.target_quantity.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.target_quantity.errors.0 }}
+                        </div>
+                        {% endif %}
+                        <div class="form-text">
+                            Target amount will be recalculated
+                            as retail price × quantity.
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Notes</label>
+                        <textarea name="notes"
+                                  rows="2"
+                                  class="form-control {% if form.notes.errors %}is-invalid{% endif %}">{{ form.notes.value|default:'' }}</textarea>
+                        {% if form.notes.errors %}
+                        <div class="invalid-feedback">
+                            {{ form.notes.errors.0 }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="fa-solid fa-floppy-disk me-2"></i>
+                        Save Changes
+                    </button>
+                    <a href="{% url 'customer_detail' deposit.customer.pk %}"
+                       class="btn btn-outline-secondary ms-2">
+                        Cancel
+                    </a>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

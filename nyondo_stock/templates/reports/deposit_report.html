@@ -245,22 +245,22 @@
                         <td class="text-danger fw-semibold">
                             {{ deposit.balance_remaining|floatformat:0 }}
                         </td>
-                        <td style="min-width:100px;">
-                            <div style="height:6px;
-                                        background:#E9ECEF;
-                                        border-radius:999px;
-                                        overflow:hidden;">
-                                <div style="height:100%;
-                                            width:{{ deposit.progress_percent }}%;
-                                            background:#060B29;
-                                            border-radius:999px;"
-                                     class="progress-fill">
-                                </div>
-                            </div>
-                            <small class="text-muted">
-                                {{ deposit.progress_percent }}%
-                            </small>
-                        </td>
+                       <td style="min-width:100px;">
+                    <div style="height:6px;
+                     background:#E9ECEF;
+                     border-radius:999px;
+                     overflow:hidden;">
+                    <div style="height:100%;
+                    width:{{ deposit.running_total_percent|default:0 }}%;
+                    background:#060B29;
+                    border-radius:999px;"
+                    class="progress-fill">
+                </div>
+    </div>
+    <small class="text-muted">
+        {{ deposit.running_total_percent|default:0 }}%
+    </small>
+</td>
                         <td>{{ deposit.payment_date|date:"d M Y" }}</td>
                         <td>
                             {% if deposit.pickups.exists %}

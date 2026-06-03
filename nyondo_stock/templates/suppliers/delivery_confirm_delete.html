@@ -13,16 +13,33 @@
                 <h5>Delete this delivery from
                     <strong>{{ delivery.supplier.name }}</strong>?
                 </h5>
-                <p class="text-muted">
-                    All items in this delivery will be removed and
-                    stock quantities will not be automatically reversed.
-                    This cannot be undone.
+
+                <!-- Warning about stock reversal -->
+                <div class="alert alert-warning py-2 mt-3 text-start">
+                    <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                    <strong>Stock Warning:</strong> Deleting this delivery
+                    will automatically reverse the following stock quantities:
+                    <ul class="mt-2 mb-0">
+                        {% for item in delivery.items.all %}
+                        <li>
+                            {{ item.product.name }} —
+                            <strong>-{{ item.quantity }}
+                            {{ item.product.get_unit_display }}(s)</strong>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <p class="text-muted mt-3">
+                    This action cannot be undone.
                 </p>
+
                 <div class="d-flex justify-content-center gap-3 mt-4">
                     <form method="post">
                         {% csrf_token %}
                         <button type="submit" class="btn btn-danger px-4">
-                            <i class="fa-solid fa-trash me-2"></i> Yes, Delete
+                            <i class="fa-solid fa-trash me-2"></i>
+                            Yes, Delete & Reverse Stock
                         </button>
                     </form>
                     <a href="{% url 'delivery_detail' delivery.pk %}"

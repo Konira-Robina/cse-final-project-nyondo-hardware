@@ -19,10 +19,10 @@
         <div class="card mb-3">
             <div class="card-body d-flex align-items-center gap-3">
                 <div style="width:44px; height:44px; border-radius:10px;
-                            background:var(--navy, #060B29);
-                            color:#FEF3C7;
+                            background:#060B29; color:#FEF3C7;
                             display:flex; align-items:center;
-                            justify-content:center; font-size:1.1rem;">
+                            justify-content:center; font-size:1.1rem;
+                            flex-shrink:0;">
                     <i class="fa-solid fa-user"></i>
                 </div>
                 <div>
@@ -34,6 +34,76 @@
             </div>
         </div>
 
+        <!-- Previous deposit summary -->
+        {% if last_deposit %}
+        <div class="card mb-3"
+             style="border-left:4px solid #060B29;">
+            <div class="card-body py-3">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="fa-solid fa-circle-info"
+                       style="color:#060B29;"></i>
+                    <span class="fw-semibold" style="font-size:0.88rem;">
+                        Previous deposit details auto-filled below.
+                        Only enter the new amount being paid today.
+                    </span>
+                </div>
+                <div class="row g-2" style="font-size:0.83rem;">
+                    <div class="col-6">
+                        <span class="text-muted">Product:</span>
+                        <strong class="ms-1">{{ last_deposit.product.name }}</strong>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted">Target Qty:</span>
+                        <strong class="ms-1">
+                            {{ last_deposit.target_quantity }}
+                            {{ last_deposit.product.get_unit_display }}(s)
+                        </strong>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted">Target Amount:</span>
+                        <strong class="ms-1">
+                            UGX {{ last_deposit.target_amount|floatformat:0 }}
+                        </strong>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted">Total Paid So Far:</span>
+                        <strong class="ms-1 text-success">
+                            UGX {{ customer.total_deposited|floatformat:0 }}
+                        </strong>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted">Balance Remaining:</span>
+                        <strong class="ms-1 text-danger">
+                            UGX {{ last_deposit.balance_remaining|floatformat:0 }}
+                        </strong>
+                    </div>
+                    <div class="col-6">
+                        <span class="text-muted">Progress:</span>
+                        <strong class="ms-1">
+                            {{ last_deposit.progress_percent }}%
+                        </strong>
+                    </div>
+                </div>
+
+                <!-- Progress bar -->
+                <div class="mt-2">
+                    <div style="height:6px;
+                                background:#E9ECEF;
+                                border-radius:999px;
+                                overflow:hidden;">
+                        <div style="height:100%;
+                                    width:{{ last_deposit.progress_percent }}%;
+                                    background:#060B29;
+                                    border-radius:999px;"
+                             class="progress-fill">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Deposit form -->
         <div class="card">
             <div class="card-header">
                 <i class="fa-solid fa-circle-info me-2"></i>
@@ -54,9 +124,15 @@
                     </div>
                     {% endif %}
 
+                    <!-- Product — pre-filled from last deposit -->
                     <div class="mb-3">
                         <label class="form-label">
                             Product <span class="text-danger">*</span>
+                            {% if last_deposit %}
+                            <small class="text-muted ms-1">
+                                (pre-filled from last deposit)
+                            </small>
+                            {% endif %}
                         </label>
                         <select name="product"
                                 class="form-select {% if form.product.errors %}is-invalid{% endif %}">
@@ -64,22 +140,28 @@
                             {% for p in form.fields.product.queryset %}
                             <option value="{{ p.pk }}"
                                 {% if form.product.value|stringformat:'s' == p.pk|stringformat:'s' %}
-                                selected{% endif %}>
+                                selected
+                                {% endif %}>
                                 {{ p.name }}
                             </option>
                             {% endfor %}
                         </select>
                         {% if form.product.errors %}
-                        <div class="invalid-feedback">{{ form.product.errors.0 }}</div>
+                        <div class="invalid-feedback">
+                            {{ form.product.errors.0 }}
+                        </div>
                         {% endif %}
                     </div>
 
+                    <!-- Target quantity — pre-filled from last deposit -->
                     <div class="mb-3">
                         <label class="form-label">
                             Target Quantity <span class="text-danger">*</span>
+                            {% if last_deposit %}
                             <small class="text-muted ms-1">
-                                How many units does the customer want?
+                                (pre-filled — change if different)
                             </small>
+                            {% endif %}
                         </label>
                         <input type="number"
                                name="target_quantity"
@@ -98,35 +180,49 @@
                         </div>
                     </div>
 
+                    <!-- Amount paid — always empty, user fills this -->
                     <div class="mb-3">
                         <label class="form-label">
-                            Amount Paid Today (UGX)
+                            Amount Being Paid Today (UGX)
                             <span class="text-danger">*</span>
                         </label>
                         <input type="number"
                                name="amount_paid"
-                               value="{{ form.amount_paid.value|default:'' }}"
+                               value=""
                                min="1"
-                               placeholder="UGX"
-                               class="form-control {% if form.amount_paid.errors %}is-invalid{% endif %}">
+                               placeholder="Enter amount paid today"
+                               class="form-control {% if form.amount_paid.errors %}is-invalid{% endif %}"
+                               autofocus>
                         {% if form.amount_paid.errors %}
                         <div class="invalid-feedback">
                             {{ form.amount_paid.errors.0 }}
                         </div>
                         {% endif %}
+                        {% if last_deposit %}
                         <div class="form-text">
-                            Cannot exceed the target amount for the
-                            selected product and quantity.
+                            Balance remaining:
+                            <strong class="text-danger">
+                                UGX {{ last_deposit.balance_remaining|floatformat:0 }}
+                            </strong>
+                            — do not exceed this amount.
                         </div>
+                        {% else %}
+                        <div class="form-text">
+                            Cannot exceed the target amount.
+                        </div>
+                        {% endif %}
                     </div>
 
+                    <!-- Notes -->
                     <div class="mb-4">
                         <label class="form-label">Notes</label>
                         <textarea name="notes"
                                   rows="2"
                                   class="form-control {% if form.notes.errors %}is-invalid{% endif %}">{{ form.notes.value|default:'' }}</textarea>
                         {% if form.notes.errors %}
-                        <div class="invalid-feedback">{{ form.notes.errors.0 }}</div>
+                        <div class="invalid-feedback">
+                            {{ form.notes.errors.0 }}
+                        </div>
                         {% endif %}
                     </div>
 
@@ -137,6 +233,7 @@
                 </form>
             </div>
         </div>
+
     </div>
 </div>
 {% endblock %}

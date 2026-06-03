@@ -120,7 +120,7 @@ def delivery_list(request):
     return render(request, 'suppliers/delivery_list.html', {'deliveries': deliveries})
 
 
-# ─── Credit & Payment Views ────────────────────────────────────
+#  Credit & Payment Views 
 
 @role_required(['admin'])
 def credit_list(request):
@@ -208,11 +208,26 @@ def delivery_edit(request, pk):
 @role_required(['admin'])
 def delivery_delete(request, pk):
     delivery = get_object_or_404(SupplierDelivery, pk=pk)
+
     if request.method == 'POST':
+        # Reverse stock for each item before deleting
+        for item in delivery.items.all():
+            product = item.product
+            product.quantity_in_stock -= item.quantity
+            # Prevent negative stock
+            if product.quantity_in_stock < 0:
+                product.quantity_in_stock = 0
+            product.save()
+
         delivery.delete()
-        messages.success(request, "Delivery deleted.")
+        messages.success(
+            request,
+            "Delivery deleted and stock quantities reversed."
+        )
         return redirect('delivery_list')
+
     return render(request, 'suppliers/delivery_confirm_delete.html', {
         'delivery': delivery,
     })
+
 

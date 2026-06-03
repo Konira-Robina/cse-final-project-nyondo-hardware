@@ -136,3 +136,35 @@ class DepositRecordForm(forms.ModelForm):
                     f"of {product.name}."
                 )
         return cleaned_data
+    
+class DepositRecordEditForm(forms.ModelForm):
+    class Meta:
+        model = DepositRecord
+        fields = ['product', 'target_quantity', 'notes']
+        widgets = {
+            'product': forms.Select(attrs={'class': 'form-select'}),
+            'target_quantity': forms.NumberInput(attrs={
+                'class': 'form-control',
+                'min': 1,
+                'placeholder': 'e.g. 50'
+            }),
+            'notes': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 2
+            }),
+        }
+        error_messages = {
+            'product': {'required': 'Please select a product.'},
+            'target_quantity': {
+                'required': 'Target quantity is required.',
+                'min_value': 'Quantity must be at least 1.',
+            },
+        }
+
+    def clean_target_quantity(self):
+        qty = self.cleaned_data.get('target_quantity')
+        if qty is not None and qty <= 0:
+            raise forms.ValidationError(
+                "Target quantity must be greater than zero."
+            )
+        return qty    

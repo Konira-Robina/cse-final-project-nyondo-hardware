@@ -42,27 +42,18 @@
         box-sizing: border-box;
       }
 
-      html {
-        scroll-behavior: smooth;
-      }
-
       body {
         font-family: "Barlow", sans-serif;
         background: var(--navy);
         color: var(--white);
-        overflow-x: hidden;
+        overflow: hidden; /* Keeps it strictly to the first page layout without scrollbars */
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
       }
 
-      h1,
-      h2,
-      h3,
-      h4,
-      h5 {
+      h1 {
         font-family: "Barlow Condensed", sans-serif;
-      }
-
-      section {
-        padding: 100px 0;
       }
 
       /* navbar */
@@ -117,26 +108,11 @@
         color: white;
       }
 
-      .logo-main span {
-        color: var(--copper-light);
-      }
-
       .logo-sub {
         font-size: 0.58rem;
         letter-spacing: 4px;
         color: #7aa8c2;
         margin-top: 4px;
-      }
-
-      .nav-link {
-        color: var(--text) !important;
-        margin-left: 20px;
-        transition: 0.3s;
-        font-size: 0.95rem;
-      }
-
-      .nav-link:hover {
-        color: var(--copper-light) !important;
       }
 
       .btn-custom {
@@ -159,35 +135,13 @@
         color: var(--navy);
       }
 
-      .btn-outline-custom {
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        color: white;
-        padding: 12px 28px;
-        border-radius: 8px;
-        text-decoration: none;
-        transition: 0.3s;
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .btn-outline-custom:hover {
-        border-color: var(--copper-light);
-        color: var(--copper-light);
-      }
-
-      
       /* HERO (BACKGROUND CONFIG) */
-     
-
       .hero {
-        min-height: 100vh;
+        flex-grow: 1;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding-top: 120px;
 
-        /* 1. We change the solid color layers to use semi-transparent rgba gradients so the image is visible underneath */
         background-image:
           linear-gradient(rgba(13, 27, 42, 0.75), rgba(13, 27, 42, 0.75)),
           url('{% static "images/nyondo.png" %}');
@@ -195,8 +149,6 @@
         background-size: cover;
         background-position: center;
         background-repeat: no-repeat;
-
-        /* 2. Add this line to guarantee no parent container colors are blocking it */
         background-color: transparent !important;
       }
 
@@ -210,244 +162,23 @@
 
       .hero-title {
         font-size: 4rem;
-        font-weight: 800;
+        font-weight: 600;
         margin-bottom: 20px;
         text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
       }
 
       .hero-text {
-        color: #e2f0fc;
+        color:#c58a3d;
         line-height: 1.9;
         max-width: 700px;
         font-size: 1.15rem;
         margin-bottom: 40px;
         text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
       }
-
-       /* STATS */
-         
-      .stats {
-        background: var(--navy-2);
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        padding: 30px 0;
-      }
-
-      .stat-box {
-        text-align: center;
-        padding: 20px;
-      }
-
-      .stat-number {
-        font-size: 3rem;
-        font-weight: 800;
-        color: var(--copper-light);
-        line-height: 1;
-      }
-
-      .stat-label {
-        color: var(--muted);
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        font-size: 0.78rem;
-        margin-top: 10px;
-      }
-
       
- /* SECTION TITLES */
-        
-      .section-label {
-        color: var(--copper-light);
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        font-size: 0.8rem;
-        margin-bottom: 15px;
-      }
-
-      .section-title {
-        font-size: 3rem;
-        font-weight: 800;
-        margin-bottom: 20px;
-      }
-
-      .section-title span,
-      .accent {
-        color: var(--copper-light);
-      }
-
-      .section-text {
-        color: var(--muted);
-        line-height: 1.9;
-        font-size: 1rem;
-      }
-
-      
-    CARDS
-      
-      .feature-card {
-        background: var(--navy-2);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        border-radius: 20px;
-        padding: 35px;
-        transition: 0.4s;
-        height: 100%;
-      }
-
-      .feature-card:hover {
-        transform: translateY(-8px);
-        border-color: rgba(197, 138, 61, 0.25);
-      }
-
-      .feature-icon {
-        width: 70px;
-        height: 70px;
-        border-radius: 18px;
-        background: rgba(197, 138, 61, 0.1);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin-bottom: 25px;
-      }
-
-      .feature-icon i {
-        color: var(--copper-light);
-        font-size: 1.7rem;
-      }
-
-      .feature-card h4 {
-        font-size: 1.5rem;
-        margin-bottom: 15px;
-      }
-
-      .feature-card p {
-        color: var(--muted);
-        line-height: 1.8;
-        margin: 0;
-      }
-
-     /* PRODUCTS */
-
-      .products-section {
-        background: var(--navy-2);
-      }
-
-      .product-card {
-        background: var(--navy);
-        border-radius: 18px;
-        padding: 30px;
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        transition: 0.3s;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .product-card:hover {
-        transform: translateY(-6px);
-        border-color: rgba(197, 138, 61, 0.25);
-      }
-
-      .product-icon i {
-        font-size: 2rem;
-        color: var(--copper-light);
-        margin-bottom: 20px;
-      }
-
-      .product-card h5 {
-        font-size: 1.4rem;
-        margin-bottom: 12px;
-      }
-
-      .product-card p {
-        color: var(--muted);
-        line-height: 1.7;
-        margin-bottom: 15px;
-        flex-grow: 1;
-      }
-
-      .product-badge {
-        font-size: 0.75rem;
-        background: rgba(197, 138, 61, 0.15);
-        color: var(--copper-light);
-        padding: 4px 10px;
-        border-radius: 6px;
-        align-self: start;
-        font-weight: 600;
-        border: 1px solid rgba(197, 138, 61, 0.2);
-      }
-
-      /* =========================================
-                    CTA
-         ========================================= */
-      .cta {
-        text-align: center;
-      }
-
-      /* =========================================
-                    FOOTER
-         ========================================= */
-      footer {
-        background: #08111b;
-        padding: 80px 0 30px;
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
-      }
-
-      .footer-title {
-        font-size: 1.5rem;
-        font-weight: 800;
-        margin-bottom: 20px;
-      }
-
-      .footer-title span {
-        color: var(--copper-light);
-      }
-
-      .footer-text {
-        color: var(--muted);
-        line-height: 1.8;
-      }
-
-      .footer-links a {
-        display: block;
-        color: var(--muted);
-        text-decoration: none;
-        margin-bottom: 12px;
-        transition: 0.3s;
-      }
-
-      .footer-links a:hover {
-        color: var(--copper-light);
-      }
-
-      .footer-contact {
-        color: var(--muted);
-        margin-bottom: 14px;
-      }
-
-      .footer-contact i {
-        color: var(--copper-light);
-        margin-right: 10px;
-      }
-
-      .copyright {
-        margin-top: 50px;
-        padding-top: 20px;
-        border-top: 1px solid rgba(255, 255, 255, 0.05);
-        text-align: center;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      
-     /* MOBILE */
-         
       @media (max-width: 991px) {
         .hero-title {
-          font-size: 2.8rem;
-        }
-
-        .section-title {
-          font-size: 2.4rem;
+          font-size: 2.5rem;
         }
 
         .logo-main {
@@ -462,8 +193,9 @@
   </head>
 
   <body>
+    <!-- Navbar with links completely removed, leaving only the brand logo and the staff action button -->
     <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
-      <div class="container">
+      <div class="container d-flex justify-content-between align-items-center">
         <a href="#" class="logo">
           <div class="logo-icon">
             <i class="fa-solid fa-warehouse"></i>
@@ -475,56 +207,27 @@
           </div>
         </a>
 
-        <button
-          class="navbar-toggler border-0 shadow-none text-white"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarContent"
-        >
-          <i class="fa-solid fa-bars"></i>
-        </button>
-
-        <div class="collapse navbar-collapse" id="navbarContent">
-          <ul class="navbar-nav ms-auto align-items-lg-center">
-            <li class="nav-item">
-              <a class="nav-link" href="#">Home</a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="#about">About</a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="#products">Products</a>
-            </li>
-
-            <li class="nav-item">
-              <a class="nav-link" href="#features">Features</a>
-            </li>
-
-            <li class="nav-item ms-lg-4 mt-3 mt-lg-0">
-              <a href="{% url 'login' %}" class="btn-custom">
-                <i class="fa-solid fa-right-to-bracket"></i>
-                Staff Login
-              </a>
-            </li>
-          </ul>
+        <div>
+          <a href="{% url 'login' %}" class="btn-custom">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            Staff Login
+          </a>
         </div>
       </div>
     </nav>
 
+    <!-- First Page Section -->
     <section class="hero text-center">
       <div class="container d-flex justify-content-center">
         <div class="row justify-content-center w-100">
           <div class="col-lg-8 d-flex flex-column align-items-center">
             <p class="hero-label">Nansana - Uganda</p>
 
-            <h1 class="hero-title">Simplified Hardware Management System</h1>
+            <h1 class="hero-title"> Nyondo General Hardware Ltd Simplified Hardware Management System</h1>
 
             <p class="hero-text mx-auto">
-              NYONDO General Hardware Ltd supplies high-quality construction
-              materials to wholesalers, retailers, and individual buyers with a
-              fully digitized inventory and sales management system.
+            
+           Nansana's Trusted Hardware Partner for quality Construction supplies.
             </p>
 
             <div class="d-flex flex-wrap gap-3 justify-content-center">
@@ -532,326 +235,11 @@
                 <i class="fa-solid fa-chart-line"></i>
                 Open Dashboard
               </a>
-
-              <a href="#products" class="btn-outline-custom">
-                <i class="fa-solid fa-boxes-stacked"></i>
-                View Products
-              </a>
             </div>
           </div>
         </div>
       </div>
     </section>
-
-    <section class="stats">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-3 col-6">
-            <div class="stat-box">
-              <div class="stat-number">7+</div>
-              <div class="stat-label">Product Categories</div>
-            </div>
-          </div>
-
-          <div class="col-md-3 col-6">
-            <div class="stat-box">
-              <div class="stat-number">10km</div>
-              <div class="stat-label">Delivery Radius</div>
-            </div>
-          </div>
-
-          <div class="col-md-3 col-6">
-            <div class="stat-box">
-              <div class="stat-number">24/7</div>
-              <div class="stat-label">System Access</div>
-            </div>
-          </div>
-
-          <div class="col-md-3 col-6">
-            <div class="stat-box">
-              <div class="stat-number">100%</div>
-              <div class="stat-label">Digital Tracking</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about">
-      <div class="container">
-        <div class="row mb-5">
-          <div class="col-lg-6">
-            <p class="section-label">About Us</p>
-            <h2 class="section-title">
-              Trusted Building <span>Material Supplier</span>
-            </h2>
-          </div>
-
-          <div class="col-lg-6 d-flex align-items-end">
-            <p class="section-text">
-              We serve wholesalers, retailers and individual buyers with
-              reliable construction materials with our modern inventory
-              management solutions.
-            </p>
-          </div>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-4">
-            <div class="feature-card">
-              <div class="feature-icon">
-                <i class="fa-solid fa-industry"></i>
-              </div>
-              <h4>Factory Supply</h4>
-              <p>
-                Direct sourcing from factory depots ensures quality products and
-                competitive prices.
-              </p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <div class="feature-card">
-              <div class="feature-icon">
-                <i class="fa-solid fa-users"></i>
-              </div>
-              <h4>Customer Tiers</h4>
-              <p>
-                Dedicated pricing for wholesalers, retailers and individual
-                customers.
-              </p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-4">
-            <div class="feature-card">
-              <div class="feature-icon">
-                <i class="fa-solid fa-piggy-bank"></i>
-              </div>
-              <h4>Deposit Scheme</h4>
-              <p>
-                Salary earners can gradually save towards cement, iron bars and
-                iron sheets.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="products-section" id="products">
-      <div class="container">
-        <div class="text-center mb-5">
-          <p class="section-label">What We Stock</p>
-          <h2 class="section-title">
-            Our <span class="accent">Product Range</span>
-          </h2>
-        </div>
-
-        <div class="row g-3">
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="product-card">
-              <div class="product-icon"><i class="fa-solid fa-cube"></i></div>
-              <h5>Cement</h5>
-              <p>CEM IIN and CEM IIIN in standard bags</p>
-              <span class="product-badge">Deposit Eligible</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="product-card">
-              <div class="product-icon">
-                <i class="fa-solid fa-grip-lines"></i>
-              </div>
-              <h5>Iron Bars</h5>
-              <p>10mm, 12mm and 16mm deformed bars</p>
-              <span class="product-badge">Deposit Eligible</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="product-card">
-              <div class="product-icon">
-                <i class="fa-solid fa-house-chimney"></i>
-              </div>
-              <h5>Iron Sheets</h5>
-              <p>Multiple gauges and colours available</p>
-              <span class="product-badge">Deposit Eligible</span>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="product-card">
-              <div class="product-icon">
-                <i class="fa-solid fa-thumbtack"></i>
-              </div>
-              <h5>Nails</h5>
-              <p>1, 3, 4, 5 inch and roofing nails in 5kg packs</p>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="product-card">
-              <div class="product-icon">
-                <i class="fa-solid fa-circle-nodes"></i>
-              </div>
-              <h5>Wire Mesh</h5>
-              <p>Welded wire mesh for slabs and reinforcement</p>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="product-card">
-              <div class="product-icon">
-                <i class="fa-solid fa-scissors"></i>
-              </div>
-              <h5>Barbed Wire</h5>
-              <p>High and low tensile for fencing</p>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3">
-            <div class="product-card">
-              <div class="product-icon">
-                <i class="fa-solid fa-cart-flatbed"></i>
-              </div>
-              <h5>Wheelbarrows</h5>
-              <p>Heavy duty steel construction wheelbarrows</p>
-            </div>
-          </div>
-          <div class="col-6 col-md-4 col-lg-3">
-            <div
-              class="product-card"
-              style="
-                border-style: dashed;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                min-height: 140px;
-              "
-            >
-              <div class="text-center">
-                <div class="product-icon" style="margin: 0 auto 0.5rem">
-                  <i class="fa-solid fa-plus"></i>
-                </div>
-                <p style="font-size: 0.8rem">More products in store</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="features">
-      <div class="container">
-        <div class="text-center mb-5">
-          <p class="section-label">System Features</p>
-          <h2 class="section-title">Smart Business <span>Operations</span></h2>
-        </div>
-
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon">
-                <i class="fa-solid fa-boxes-stacked"></i>
-              </div>
-              <h4>Inventory</h4>
-              <p>Track stock quantities and product pricing.</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon">
-                <i class="fa-solid fa-cart-shopping"></i>
-              </div>
-              <h4>Sales</h4>
-              <p>Fast sales system with automatic calculations.</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon">
-                <i class="fa-solid fa-truck"></i>
-              </div>
-              <h4>Deliveries</h4>
-              <p>Manage supplier deliveries and transport.</p>
-            </div>
-          </div>
-
-          <div class="col-md-6 col-lg-3">
-            <div class="feature-card">
-              <div class="feature-icon">
-                <i class="fa-solid fa-chart-column"></i>
-              </div>
-              <h4>Reports</h4>
-              <p>Generate sales and inventory reports instantly.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta">
-      <div class="container">
-        <p class="section-label">Get Started</p>
-
-        <h2 class="section-title">
-          Ready To Manage Your <span>Hardware Business?</span>
-        </h2>
-
-        <p class="section-text mb-5 mx-auto" style="max-width: 700px">
-          Simplify stock tracking, supplier management, deliveries and reporting
-          with the NYONDO management platform.
-        </p>
-
-        <a href="{% url 'login' %}" class="btn-custom">
-          <i class="fa-solid fa-right-to-bracket"></i>
-          Staff Login
-        </a>
-      </div>
-    </section>
-
-    <footer>
-      <div class="container">
-        <div class="row g-5">
-          <div class="col-lg-4">
-            <h4 class="footer-title">NYONDO <span>HARDWARE</span></h4>
-            <p class="footer-text">
-              Trusted supplier of construction materials serving wholesalers,
-              retailers and individual buyers.
-            </p>
-          </div>
-
-          <div class="col-lg-4">
-            <h5 class="mb-4">Quick Links</h5>
-            <div class="footer-links">
-              <a href="#">Home</a>
-              <a href="#about">About</a>
-              <a href="#products">Products</a>
-              <a href="#features">Features</a>
-            </div>
-          </div>
-
-          <div class="col-lg-4">
-            <h5 class="mb-4">Contact</h5>
-            <div class="footer-contact">
-              <i class="fa-solid fa-location-dot"></i>
-              Nansana, Uganda
-            </div>
-
-            <div class="footer-contact">
-              <i class="fa-solid fa-phone"></i>
-              +256 789 193 898
-            </div>
-
-            <div class="footer-contact">
-              <i class="fa-solid fa-clock"></i>
-              Mon - Sat : 7AM - 7PM
-            </div>
-          </div>
-        </div>
-
-        <div class="copyright">
-          © 2026 NYONDO GENERAL Hardware Ltd. All Rights Reserved.
-        </div>
-      </div>
-    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>

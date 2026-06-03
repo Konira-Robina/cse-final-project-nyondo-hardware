@@ -14,9 +14,7 @@ NyondoStock{% endblock %} {% block content %}
       <i class="fa-solid fa-plus me-1"></i> Record Deposit
     </a>
     {% if request.user.profile.role == 'admin' %}
-    <a href="{% url 'customer_edit' customer.pk %}" class="btn btn-outline-primary">
-      <i class="fa-solid fa-pen me-1"></i> Edit
-    </a>
+
     <a href="{% url 'customer_deactivate' customer.pk %}"
       class="btn {% if customer.is_active %}btn-outline-warning{% else %}btn-outline-success{% endif %}">
       <i class="fa-solid {% if customer.is_active %}fa-user-slash{% else %}fa-user-check{% endif %} me-1"></i>
@@ -29,9 +27,9 @@ NyondoStock{% endblock %} {% block content %}
   </div>
 </div>
 
-<div class="row g-3">
-  <!-- ── Left column — customer info ── -->
-  <div class="col-md-4">
+<div >
+  <!--  customer info  -->
+  <div style="display: inline-flex;">
     <!-- Customer Info Card -->
     <div class="card mb-3">
       <div class="card-header">
@@ -64,8 +62,8 @@ NyondoStock{% endblock %} {% block content %}
     </div>
 
     <!-- Total Deposited Card -->
-    <div class="card">
-      <div class="card-body text-center py-4">
+    <div class="card" style="margin-left: 200px; height: 150px; margin-top: 100px;">
+      <div class="card-body text-center py-4" >
         <div class="fw-bold mb-1" style="font-size: 1.8rem; color: var(--navy, #060b29)">
           UGX {{ total_deposited|floatformat:0 }}
         </div>
@@ -73,10 +71,10 @@ NyondoStock{% endblock %} {% block content %}
       </div>
     </div>
   </div>
-  <!-- ── End left column ── -->
+  </div>
 
-  <!-- ── Right column — deposit records ── -->
-  <div class="col-md-8">
+ 
+  <div class="col-md-12">
     <div class="card">
       <div class="card-header">
         <i class="fa-solid fa-list me-2"></i> Deposit Records
@@ -142,7 +140,7 @@ NyondoStock{% endblock %} {% block content %}
           <span class="badge bg-secondary"> Pending </span>
           {% endif %}
         </td>
-        <td>
+       <td>
           <div class="d-flex gap-1">
             <a href="{% url 'deposit_receipt' deposit.pk %}" class="btn btn-sm btn-outline-secondary"
               title="View Receipt">
@@ -151,6 +149,11 @@ NyondoStock{% endblock %} {% block content %}
             {% if deposit.is_complete and not deposit.pickups.exists %}
             <a href="{% url 'goods_pickup' deposit.pk %}" class="btn btn-sm btn-outline-success" title="Process Pickup">
               <i class="fa-solid fa-box-open"></i>
+            </a>
+                {% endif %}
+                {% if request.user.profile.role == 'admin' and not deposit.pickups.exists %}
+            <a href="{% url 'deposit_record_edit' deposit.pk %}" class="btn btn-sm btn-outline-primary" title="Edit Record">
+              <i class="fa-solid fa-pen"></i>    
             </a>
             {% endif %}
           </div>
@@ -168,9 +171,9 @@ NyondoStock{% endblock %} {% block content %}
         </table>
       </div>
     </div>
-  </div>
+ 
 </div>
-<!-- ── End right column ── -->
+
 </div>
 
 {% endblock %}

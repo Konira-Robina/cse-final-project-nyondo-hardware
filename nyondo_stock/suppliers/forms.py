@@ -135,48 +135,81 @@ class SupplierDeliveryItemForm(forms.ModelForm):
     def clean(self):
         cleaned_data = super().clean()
         is_new = cleaned_data.get('is_new_product')
-
+            
+        # 1. Validate based on New vs Existing product selection
         if is_new:
             if not cleaned_data.get('new_product_name'):
                 self.add_error('new_product_name', 'Product name is required.')
             if not cleaned_data.get('new_product_category'):
                 self.add_error('new_product_category', 'Category is required.')
             if not cleaned_data.get('new_product_unit'):
-                self.add_error('new_product_unit', 'Unit is required.')
+                self.add_error('new_product_unit', 'Unit is required.') 
         else:
             if not cleaned_data.get('product'):
                 self.add_error('product', 'Please select a product.')
-
+                    
+        # 2. Extract pricing fields safely out here (Applicable to both new and existing items)
         cost = cleaned_data.get('unit_cost')
         wholesale = cleaned_data.get('wholesale_price')
         retailer = cleaned_data.get('retailer_price')
         retail = cleaned_data.get('retail_price')
 
-        if all([cost, wholesale, retailer, retail]):
-            errors = validate_selling_price(wholesale, retailer, retail, cost)
-            for field, message in errors.items():
-                self.add_error(field, message)
-
-        return cleaned_data
-
+        # 3. Only compare math if all four values were entered in the form
+        if all([cost is not None, wholesale is not None, retailer is not None, retail is not None]): 
+            if wholesale <= cost:
+                self.add_error('wholesale_price', "Wholesale price must be greater than unit cost.")
+            
+            if retailer <= cost:
+                self.add_error('retailer_price', "Retailer price must be greater than unit cost.")
+                
+            if retail <= cost:
+                self.add_error('retail_price', "Retail price must be greater than unit cost.")
+                
+            if wholesale >= retailer:
+                self.add_error('wholesale_price', "Wholesale price must be less than retailer price.")
+                
+            if retailer >= retail:
+                self.add_error('retailer_price', "Retailer price must be less than individual retail price.")
+                
+        return cleaned_data 
+         
     def save(self, commit=True):
         is_new = self.cleaned_data.get('is_new_product')
+        quantity = self.cleaned_data.get('quantity', 0)
+        unit_cost = self.cleaned_data.get('unit_cost', 0)
+        
+        # 1. If it's a brand new product, create it first
         if is_new:
             product = Product.objects.create(
                 name=self.cleaned_data['new_product_name'],
                 category=self.cleaned_data['new_product_category'],
                 unit=self.cleaned_data['new_product_unit'],
-                unit_cost=self.cleaned_data['unit_cost'],
+                unit_cost=unit_cost,
                 wholesale_price=self.cleaned_data['wholesale_price'],
                 retailer_price=self.cleaned_data['retailer_price'],
                 retail_price=self.cleaned_data['retail_price'],
-                quantity_in_stock=0,
+                quantity_in_stock=0, # Start at 0, we will increment it below
                 is_deposit_eligible=self.cleaned_data.get(
                     'new_product_is_deposit_eligible', False
                 ),
             )
             self.instance.product = product
+        else:
+            # Fetch the existing selected product
+            product = self.cleaned_data.get('product')
+
+        # 2. Calculate the line total for this delivery item
+        self.instance.line_total = quantity * unit_cost
+
+        # 3. UPDATE THE GENERAL STOCK IN THE PRODUCT TABLE
+        if product and quantity > 0:
+            product.quantity_in_stock += quantity
+            product.save() # Saves the new total directly to the general stock table
+
+        # 4. Commit the delivery item record to database safely
         return super().save(commit=commit)
+             
+   
 
 
 class SupplierPaymentForm(forms.ModelForm):

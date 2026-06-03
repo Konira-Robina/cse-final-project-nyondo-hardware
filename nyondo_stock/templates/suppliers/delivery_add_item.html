@@ -2,21 +2,33 @@
 {% block title %}Add Items — Delivery{% endblock %}
 
 {% block content %}
-   <a href="{% url 'delivery_list' %}" class="btn btn-outline-secondary">
-        <i class="fa-solid fa-arrow-left me-1"></i> Back
-    </a>
+
+<a href="{% url 'delivery_list' %}"
+   class="btn btn-outline-secondary mb-3">
+    <i class="fa-solid fa-arrow-left me-1"></i> Back
+</a>
+
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h4 class="fw-bold mb-0">
-        <i class="fa-solid fa-dolly me-2 text-warning"></i>
+        <i class="fa-solid fa-dolly me-2"></i>
         Delivery — {{ delivery.supplier.name }}
-        <small class="text-muted fs-6 ms-2">{{ delivery.delivery_date|date:"d M Y" }}</small>
+        <small class="text-muted fs-6 ms-2">
+            {{ delivery.delivery_date|date:"d M Y" }}
+        </small>
     </h4>
-    <span class="badge {% if delivery.payment_type == 'credit' %}bg-warning text-dark{% else %}bg-success{% endif %} fs-6">
+    <span class="badge fs-6
+        {% if delivery.payment_type == 'credit' %}
+        bg-warning text-dark
+        {% else %}
+        bg-success
+        {% endif %}">
         {{ delivery.get_payment_type_display }}
     </span>
 </div>
 
 <div class="row g-3">
+
+    <!--  Add Item Form  -->
     <div class="col-lg-5">
         <div class="card">
             <div class="card-header">
@@ -26,115 +38,259 @@
                 <form method="post" novalidate>
                     {% csrf_token %}
 
-                    <!-- New product toggle -->
-                    <div class="form-check mb-3">
-                        {{ form.is_new_product }}
-                        <label class="form-check-label fw-semibold">
-                            This is a new product
+                    {% if form.non_field_errors %}
+                    <div class="alert alert-danger py-2 mb-3">
+                        {% for error in form.non_field_errors %}
+                        <div>
+                            <i class="fa-solid fa-circle-exclamation me-1"></i>
+                            {{ error }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    
+                    <input type="checkbox"
+                           id="new-prod-tog"
+                           name="is_new_product"
+                           class="new-prod-check"
+                           {% if form.is_new_product.value %}checked{% endif %}>
+
+                    <!-- Existing product section
+                         Shown by default, hidden when checkbox checked -->
+                    <div class="existing-section mb-3">
+                        <label class="form-label">
+                            Select Product <span class="text-danger">*</span>
                         </label>
-                    </div>
-
-                    <!-- Existing product -->
-                    <div id="existing-product-section">
-                        <div class="mb-3">
-                            <label class="form-label">Select Product</label>
-                            {{ form.product }}
-                            {% if form.product.errors %}
-                            <div class="text-danger small">{{ form.product.errors.0 }}</div>
-                            {% endif %}
+                        <select name="product"
+                                class="form-select {% if form.product.errors %}is-invalid{% endif %}">
+                            <option value="">— Select product —</option>
+                            {% for p in form.fields.product.queryset %}
+                            <option value="{{ p.pk }}"
+                                {% if form.product.value|stringformat:'s' == p.pk|stringformat:'s' %}
+                                selected{% endif %}>
+                                {{ p.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        {% if form.product.errors %}
+                        <div class="invalid-feedback d-block">
+                            {{ form.product.errors.0 }}
                         </div>
+                        {% endif %}
                     </div>
 
-                    <!-- New product fields -->
-                    <div id="new-product-section" style="display:none;">
+                    <!-- New product section
+                         Hidden by default, shown when checkbox checked -->
+                    <div class="new-section">
+
                         <div class="mb-2">
-                            <label class="form-label">Product Name</label>
-                            {{ form.new_product_name }}
+                            <label class="form-label">
+                                Product Name <span class="text-danger">*</span>
+                            </label>
+                            <input type="text"
+                                   name="new_product_name"
+                                   value="{{ form.new_product_name.value|default:'' }}"
+                                   class="form-control {% if form.new_product_name.errors %}is-invalid{% endif %}"
+                                   placeholder="Product name">
                             {% if form.new_product_name.errors %}
-                            <div class="text-danger small">{{ form.new_product_name.errors.0 }}</div>
+                            <div class="invalid-feedback">
+                                {{ form.new_product_name.errors.0 }}
+                            </div>
                             {% endif %}
                         </div>
+
                         <div class="mb-2">
-                            <label class="form-label">Category</label>
-                            {{ form.new_product_category }}
+                            <label class="form-label">
+                                Category <span class="text-danger">*</span>
+                            </label>
+                            <select name="new_product_category"
+                                    class="form-select {% if form.new_product_category.errors %}is-invalid{% endif %}">
+                                <option value="">— Select category —</option>
+                                {% for cat in form.fields.new_product_category.queryset %}
+                                <option value="{{ cat.pk }}"
+                                    {% if form.new_product_category.value|stringformat:'s' == cat.pk|stringformat:'s' %}
+                                    selected{% endif %}>
+                                    {{ cat.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
                             {% if form.new_product_category.errors %}
-                            <div class="text-danger small">{{ form.new_product_category.errors.0 }}</div>
+                            <div class="invalid-feedback">
+                                {{ form.new_product_category.errors.0 }}
+                            </div>
                             {% endif %}
                         </div>
+
                         <div class="mb-2">
-                            <label class="form-label">Unit</label>
-                            {{ form.new_product_unit }}
+                            <label class="form-label">
+                                Unit <span class="text-danger">*</span>
+                            </label>
+                            <select name="new_product_unit"
+                                    class="form-select {% if form.new_product_unit.errors %}is-invalid{% endif %}">
+                                <option value="">— Select unit —</option>
+                                {% for val, label in form.fields.new_product_unit.choices %}
+                                {% if val %}
+                                <option value="{{ val }}"
+                                    {% if form.new_product_unit.value == val %}selected{% endif %}>
+                                    {{ label }}
+                                </option>
+                                {% endif %}
+                                {% endfor %}
+                            </select>
                             {% if form.new_product_unit.errors %}
-                            <div class="text-danger small">{{ form.new_product_unit.errors.0 }}</div>
+                            <div class="invalid-feedback">
+                                {{ form.new_product_unit.errors.0 }}
+                            </div>
                             {% endif %}
                         </div>
+
                         <div class="form-check mb-3">
-                            {{ form.new_product_is_deposit_eligible }}
-                            <label class="form-check-label">Deposit Scheme Eligible</label>
+                            <input type="checkbox"
+                                   name="new_product_is_deposit_eligible"
+                                   id="deposit_eligible"
+                                   class="form-check-input"
+                                   {% if form.new_product_is_deposit_eligible.value %}checked{% endif %}>
+                            <label class="form-check-label"
+                                   for="deposit_eligible">
+                                Eligible for Deposit Scheme
+                            </label>
                         </div>
+
                     </div>
 
-                    <!-- Common fields -->
+                    <!-- Label for the toggle — placed after the sections
+                         so it appears above them visually via CSS order -->
+                    <label for="new-prod-tog"
+                           class="new-prod-label mb-3">
+                        <span class="new-prod-label-box">
+                            <i class="fa-solid fa-square-check me-1"></i>
+                        </span>
+                        This is a new product — click to toggle
+                    </label>
+
+                    <!-- Common fields — always visible -->
                     <div class="mb-2">
-                        <label class="form-label">Quantity <span class="text-danger">*</span></label>
-                        {{ form.quantity }}
+                        <label class="form-label">
+                            Quantity <span class="text-danger">*</span>
+                        </label>
+                        <input type="number"
+                               name="quantity"
+                               value="{{ form.quantity.value|default:'' }}"
+                               min="1"
+                               class="form-control {% if form.quantity.errors %}is-invalid{% endif %}">
                         {% if form.quantity.errors %}
-                        <div class="text-danger small">{{ form.quantity.errors.0 }}</div>
+                        <div class="invalid-feedback">
+                            {{ form.quantity.errors.0 }}
+                        </div>
                         {% endif %}
                     </div>
+
                     <div class="mb-2">
-                        <label class="form-label">Unit Cost (UGX) <span class="text-danger">*</span></label>
-                        {{ form.unit_cost }}
+                        <label class="form-label">
+                            Unit Cost (UGX) <span class="text-danger">*</span>
+                        </label>
+                        <input type="number"
+                               name="unit_cost"
+                               value="{{ form.unit_cost.value|default:'' }}"
+                               min="0"
+                               placeholder="UGX"
+                               class="form-control {% if form.unit_cost.errors %}is-invalid{% endif %}">
                         {% if form.unit_cost.errors %}
-                        <div class="text-danger small">{{ form.unit_cost.errors.0 }}</div>
+                        <div class="invalid-feedback">
+                            {{ form.unit_cost.errors.0 }}
+                        </div>
                         {% endif %}
                     </div>
+
                     <div class="mb-2">
-                        <label class="form-label">Wholesale Price (UGX)</label>
-                        {{ form.wholesale_price }}
+                        <label class="form-label">
+                            Wholesale Price (UGX)
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input type="number"
+                               name="wholesale_price"
+                               value="{{ form.wholesale_price.value|default:'' }}"
+                               min="0"
+                               placeholder="UGX"
+                               class="form-control {% if form.wholesale_price.errors %}is-invalid{% endif %}">
                         {% if form.wholesale_price.errors %}
-                        <div class="text-danger small">{{ form.wholesale_price.errors.0 }}</div>
+                        <div class="invalid-feedback">
+                            {{ form.wholesale_price.errors.0 }}
+                        </div>
                         {% endif %}
                     </div>
+
                     <div class="mb-2">
-                        <label class="form-label">Retailer Price (UGX)</label>
-                        {{ form.retailer_price }}
+                        <label class="form-label">
+                            Retailer Price (UGX)
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input type="number"
+                               name="retailer_price"
+                               value="{{ form.retailer_price.value|default:'' }}"
+                               min="0"
+                               placeholder="UGX"
+                               class="form-control {% if form.retailer_price.errors %}is-invalid{% endif %}">
                         {% if form.retailer_price.errors %}
-                        <div class="text-danger small">{{ form.retailer_price.errors.0 }}</div>
+                        <div class="invalid-feedback">
+                            {{ form.retailer_price.errors.0 }}
+                        </div>
                         {% endif %}
                     </div>
+
                     <div class="mb-3">
-                        <label class="form-label">Retail Price (UGX)</label>
-                        {{ form.retail_price }}
+                        <label class="form-label">
+                            Retail Price (UGX)
+                            <span class="text-danger">*</span>
+                        </label>
+                        <input type="number"
+                               name="retail_price"
+                               value="{{ form.retail_price.value|default:'' }}"
+                               min="0"
+                               placeholder="UGX"
+                               class="form-control {% if form.retail_price.errors %}is-invalid{% endif %}">
                         {% if form.retail_price.errors %}
-                        <div class="text-danger small">{{ form.retail_price.errors.0 }}</div>
+                        <div class="invalid-feedback">
+                            {{ form.retail_price.errors.0 }}
+                        </div>
                         {% endif %}
                     </div>
 
-                    <div class="alert alert-info py-2 small">
+                    <div class="alert alert-info py-2 small mb-3">
                         <i class="fa-solid fa-circle-info me-1"></i>
-                        Cost &lt; Wholesale &lt; Retailer &lt; Retail
+                        Price rule:
+                        <strong>Cost &lt; Wholesale &lt; Retailer &lt; Retail</strong>
                     </div>
 
-                    <div class="d-flex gap-2 mt-3">
-                        <button type="submit" name="add_more" class="btn btn-outline-primary flex-fill" style="color: black;">
-                            <i class="fa-solid fa-plus me-1" style="color: black;"></i> Add & Continue
+                    <div class="d-flex gap-2">
+                        <button type="submit"
+                                name="add_more"
+                                class="btn btn-outline-primary flex-fill">
+                            <i class="fa-solid fa-plus me-1"></i>
+                            Add & Continue
                         </button>
-                        <button type="submit" class="btn btn-primary flex-fill">
-                            <i class="fa-solid fa-check me-1"></i> Add & Finish
+                        <button type="submit"
+                                class="btn btn-primary flex-fill">
+                            <i class="fa-solid fa-check me-1"></i>
+                            Add & Finish
                         </button>
                     </div>
+
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- Items added so far -->
+    <!-- Items Added So Far -->
     <div class="col-lg-7">
         <div class="card">
             <div class="card-header">
-                <i class="fa-solid fa-list me-2"></i> Items Added
-                <span class="badge bg-secondary ms-2">{{ items.count }}</span>
+                <i class="fa-solid fa-list me-2"></i>
+                Items Added
+                <span class="badge bg-secondary ms-2">
+                    {{ items.count }}
+                </span>
             </div>
             <div class="card-body p-0">
                 <table class="table table-hover mb-0">
@@ -142,7 +298,7 @@
                         <tr>
                             <th>Product</th>
                             <th>Qty</th>
-                            <th>Cost</th>
+                            <th>Unit Cost</th>
                             <th>Line Total</th>
                         </tr>
                     </thead>
@@ -152,11 +308,18 @@
                             <td>{{ item.product.name }}</td>
                             <td>{{ item.quantity }}</td>
                             <td>{{ item.unit_cost|floatformat:0 }}</td>
-                            <td>{{ item.line_total|floatformat:0 }}</td>
+                            <td>
+                                <strong>
+                                    {{ item.line_total|floatformat:0 }}
+                                </strong>
+                            </td>
                         </tr>
                         {% empty %}
                         <tr>
-                            <td colspan="4" class="text-center text-muted py-4">
+                            <td colspan="4"
+                                class="text-center text-muted py-4">
+                                <i class="fa-solid fa-inbox fa-2x mb-2 d-block"
+                                   style="opacity:0.3;"></i>
                                 No items added yet.
                             </td>
                         </tr>
@@ -164,9 +327,15 @@
                     </tbody>
                     {% if items %}
                     <tfoot>
-                        <tr class="fw-bold">
-                            <td colspan="3" class="text-end">Delivery Total</td>
-                            <td>UGX {{ delivery.total_amount|floatformat:0 }}</td>
+                        <tr class="fw-bold"
+                            style="background:#F8F9FA;">
+                            <td colspan="3"
+                                class="text-end pe-3">
+                                Delivery Total
+                            </td>
+                            <td>
+                                UGX {{ delivery.total_amount|floatformat:0 }}
+                            </td>
                         </tr>
                     </tfoot>
                     {% endif %}
@@ -174,26 +343,67 @@
             </div>
         </div>
     </div>
+
 </div>
 
-<!-- Toggle new/existing product via Django-friendly pure CSS trick -->
 <style>
-    input[name="is_new_product"]:checked ~ * #new-product-section,
-    #new-product-section { display: none; }
-</style>
-<script>
-    const toggle = document.querySelector('[name="is_new_product"]');
-    const newSection = document.getElementById('new-product-section');
-    const existingSection = document.getElementById('existing-product-section');
-    if (toggle) {
-        toggle.addEventListener('change', function () {
-            newSection.style.display = this.checked ? 'block' : 'none';
-            existingSection.style.display = this.checked ? 'none' : 'block';
-        });
-        if (toggle.checked) {
-            newSection.style.display = 'block';
-            existingSection.style.display = 'none';
-        }
+    /* Hide the actual checkbox */
+    .new-prod-check {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+        pointer-events: none;
     }
-</script>
+
+    /* Toggle label styling */
+    .new-prod-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        cursor: pointer;
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: #060B29;
+        padding: 0.5rem 0.85rem;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        user-select: none;
+        width: 100%;
+    }
+
+    .new-prod-label:hover {
+        border-color: #060B29;
+        background: #F8F9FA;
+    }
+
+    /* When checked — label changes appearance */
+    .new-prod-check:checked ~ .new-prod-label {
+        background: #060B29;
+        color: #FEF3C7;
+        border-color: #060B29;
+    }
+
+    /* Hide new section by default */
+    .new-section {
+        display: none;
+        background: #F8F9FA;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    /* Show new section when checkbox is checked */
+    .new-prod-check:checked ~ .new-section {
+        display: block;
+    }
+
+    /* Hide existing section when checkbox is checked */
+    .new-prod-check:checked ~ .existing-section {
+        display: none;
+    }
+</style>
+
 {% endblock %}

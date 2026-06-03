@@ -52,37 +52,55 @@ class SupplierDeliveryItem(models.Model):
     line_total = models.DecimalField(max_digits=14, decimal_places=2, editable=False)
 
     def __str__(self):
-        return f"{self.quantity} × {self.product.name}"
-
+        return f"{self.quantity} * {self.product.name}"
     def clean(self):
         from django.core.exceptions import ValidationError
         errors = {}
-        if self.wholesale_price <= self.unit_cost:
-            errors['wholesale_price'] = "Wholesale price must exceed unit cost."
-        if self.retailer_price <= self.unit_cost:
-            errors['retailer_price'] = "Retailer price must exceed unit cost."
-        if self.retail_price <= self.unit_cost:
-            errors['retail_price'] = "Retail price must exceed unit cost."
-        if self.wholesale_price >= self.retailer_price:
-            errors['wholesale_price'] = "Wholesale price must be less than retailer price."
-        if self.retailer_price >= self.retail_price:
-            errors['retailer_price'] = "Retailer price must be less than individual retail price."
+
+        # Only validate if all values are present
+        cost = self.unit_cost
+        wholesale = self.wholesale_price
+        retailer = self.retailer_price
+        retail = self.retail_price
+
+        if cost is None:
+            errors['unit_cost'] = "Unit cost is required."
+        if wholesale is None:
+            errors['wholesale_price'] = "Wholesale price is required."
+        if retailer is None:
+            errors['retailer_price'] = "Retailer price is required."
+        if retail is None:
+           errors['retail_price'] = "Retail price is required."
+
+    # Only do price comparisons if all values exist
         if errors:
-            raise ValidationError(errors)
+         raise ValidationError(errors)
 
-    def save(self, *args, **kwargs):
-        # Calculate line total
-        self.line_total = self.quantity * self.unit_cost
+        if wholesale <= cost:
+          errors['wholesale_price'] = "Wholesale price must exceed unit cost."
+        if retailer <= cost:
+          errors['retailer_price'] = "Retailer price must exceed unit cost."
+        if retail <= cost:
+           errors['retail_price'] = "Retail price must exceed unit cost."
+        if wholesale >= retailer:
+           errors['wholesale_price'] = "Wholesale price must be less than retailer price."
+        if retailer >= retail:
+           errors['retailer_price'] = "Retailer price must be less than individual retail price."
 
+        if errors:
+          raise ValidationError(errors)
+        
+        def save(self, *args, **kwargs):
+            # Calculate line total
+            self.line_total = self.quantity * self.unit_cost
         # Update the product's prices and stock quantity
-        self.product.unit_cost = self.unit_cost
-        self.product.wholesale_price = self.wholesale_price
-        self.product.retailer_price = self.retailer_price
-        self.product.retail_price = self.retail_price
-        self.product.quantity_in_stock += self.quantity
-        self.product.save()
-
-        super().save(*args, **kwargs)
+            self.product.unit_cost = self.unit_cost
+            self.product.wholesale_price = self.wholesale_price
+            self.product.retailer_price = self.retailer_price
+            self.product.retail_price = self.retail_price
+            self.product.quantity_in_stock += self.quantity
+            self.product.save()
+            super().save(*args, **kwargs)
 
 
 class SupplierCreditAccount(models.Model):

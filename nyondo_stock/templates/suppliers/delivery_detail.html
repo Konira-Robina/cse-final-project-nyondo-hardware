@@ -28,7 +28,7 @@
     <div class="col-md-4">
         <div class="card mb-3">
             <div class="card-header">
-                <i class="fa-solid fa-circle-info me-2"></i> Delivery Info
+                <i class="fa-solid fa-circle-info me-2"></i> Delivery Information
             </div>
             <div class="card-body">
                 <table class="table table-sm table-borderless">
@@ -63,8 +63,8 @@
         </div>
 
         {% if credit %}
-        <div class="card border-warning">
-            <div class="card-header bg-warning text-dark">
+        <div class="card border-dark">
+            <div class="card-header text-dark" style="background-color:#c58a3d; ">
                 <i class="fa-solid fa-file-invoice-dollar me-2"></i> Credit Account
             </div>
             <div class="card-body">
@@ -81,7 +81,7 @@
                     <strong class="text-danger">UGX {{ credit.balance_due|floatformat:0 }}</strong>
                 </div>
                 {% if not credit.is_cleared %}
-                <a href="{% url 'make_payment' credit.pk %}" class="btn btn-warning btn-sm w-100">
+                <a href="{% url 'make_payment' credit.pk %}" class="btn btn-primary btn-sm w-100" style="background-color:#c58a3d; border-color:black; color:black;">
                     <i class="fa-solid fa-money-bill me-1"></i> Make Payment
                 </a>
                 {% else %}

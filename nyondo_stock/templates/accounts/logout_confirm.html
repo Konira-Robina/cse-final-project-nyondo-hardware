@@ -4,19 +4,19 @@
 {% block content %}
 <div class="row justify-content-center mt-5">
     <div class="col-md-5">
-        <div class="card text-center">
+        <div class="card text-center" style="background-color: #c58a3d;">
             <div class="card-body py-5">
 
                 <div style="width:70px; height:70px;
                             border-radius:50%;
-                            background:#FEF3C7;
+                            background: #060B29;
                             display:flex;
                             align-items:center;
                             justify-content:center;
                             margin:0 auto 1.5rem;
                             font-size:1.8rem;
                             color:#060B29;">
-                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <i class="fa-solid fa-right-from-bracket" style="color: #c58a3d;"></i>
                 </div>
 
                 <h4 class="fw-bold mb-2">Confirm Logout</h4>
@@ -32,8 +32,7 @@
                     <form method="post" action="{% url 'logout' %}">
                         {% csrf_token %}
                         <a href="{% url 'dashboard' %}"
-                       class="btn btn-outline-secondary px-4">
-                        <i class="fa-solid fa-arrow-left me-2"></i>
+                      
                         
                     </a>
                         <button type="submit" class="btn btn-danger px-4">

@@ -28,11 +28,12 @@ def validate_nin(value):
 
 
 def validate_selling_price(wholesale, retailer, retail, cost):
-    """
-    Reusable price hierarchy validator.
-    Called manually in form clean() methods.
-    """
     errors = {}
+
+    # Am Guarding against None values
+    if any(v is None for v in [wholesale, retailer, retail, cost]):
+        return errors
+
     if wholesale <= cost:
         errors['wholesale_price'] = "Wholesale price must be greater than unit cost."
     if retailer <= cost:
@@ -43,4 +44,5 @@ def validate_selling_price(wholesale, retailer, retail, cost):
         errors['wholesale_price'] = "Wholesale price must be less than retailer price."
     if retailer >= retail:
         errors['retailer_price'] = "Retailer price must be less than individual retail price."
+
     return errors
