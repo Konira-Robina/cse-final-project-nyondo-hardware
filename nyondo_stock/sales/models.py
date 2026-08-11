@@ -152,5 +152,5 @@ class CartItem(models.Model):
         return self.quantity * self.unit_price
 
     class Meta:
-        # One product per cart — adding same product updates quantity instead
+        # One product per cart  adding same product updates quantity instead
         unique_together = ('cart', 'product')

@@ -12,7 +12,7 @@ from deposits.models import DepositCustomer, DepositRecord, GoodsPickup
 from stock.views import role_required
 
 # Create your views here.
-# ── Helpers ────────────────────────────────────────────────────
+#  Helpers 
 
 def parse_date(value, fallback):
     """Safely parse a date string from GET params."""
@@ -22,7 +22,7 @@ def parse_date(value, fallback):
         return fallback
 
 
-# ── Sales Report ───────────────────────────────────────────────
+#  Sales Report 
 
 @role_required(['store_manager', 'admin'])
 def sales_report(request):
@@ -110,7 +110,7 @@ def sales_report(request):
     return render(request, 'reports/sales_report.html', context)
 
 
-# ── Stock Report ───────────────────────────────────────────────
+#  Stock Report 
 
 @role_required(['store_manager', 'admin'])
 def stock_report(request):
@@ -177,7 +177,7 @@ def stock_report(request):
     return render(request, 'reports/stock_report.html', context)
 
 
-# ── Supplier Credit Report ─────────────────────────────────────
+#  Supplier Credit Report 
 
 @role_required(['admin'])
 def credit_report(request):
@@ -277,7 +277,7 @@ def deposit_report(request):
         payment_date__date__lte=date_to,
     ).select_related('customer', 'product')
 
-    # Pending pickups — only customers who have
+    # Pending pickups  only customers who have
     # paid the FULL target amount for a specific deposit
     pending_pickups = []
     for customer in customers:

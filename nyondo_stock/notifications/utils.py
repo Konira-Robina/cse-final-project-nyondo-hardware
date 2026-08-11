@@ -1,7 +1,6 @@
 from .models import Notification
 
-
-# ── Stock ──────────────────────────────────────────────────────
+#stock-related notifications
 
 def notify_low_stock(product):
     """Triggered when stock drops at or below threshold."""
@@ -19,7 +18,7 @@ def notify_low_stock(product):
     )
 
 
-# ── Sales ──────────────────────────────────────────────────────
+# Sales 
 
 def notify_new_sale(sale):
     """Triggered when a sale is confirmed."""
@@ -38,7 +37,7 @@ def notify_new_sale(sale):
     )
 
 
-# ── Supplier & Credit ──────────────────────────────────────────
+#  Supplier & Credit
 
 def notify_new_delivery(delivery):
     """Triggered when a new supplier delivery is recorded."""
@@ -90,7 +89,7 @@ def notify_credit_payment(payment):
     )
 
 
-# ── Deposits ───────────────────────────────────────────────────
+#  Deposits 
 
 def notify_new_deposit(deposit):
     """Triggered when a deposit payment is recorded."""
@@ -116,7 +115,7 @@ def notify_deposit_ready(deposit):
     customer = deposit.customer
     product = deposit.product
 
-    # Use the deposit's target amount — not just the product unit price
+    # Use the deposit's target amount not just the product unit price
     total_paid_for_product = sum(
         d.amount_paid for d in customer.deposits.filter(
             product=product

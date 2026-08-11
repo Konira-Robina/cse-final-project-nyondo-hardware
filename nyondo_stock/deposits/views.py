@@ -262,7 +262,7 @@ def goods_pickup(request, deposit_pk):
         deposit.product.save()
 
         # Mark ALL deposit records for this product
-        # as fulfilled — prevents duplicate pickups
+        # as fulfilledprevents duplicate pickups
         deposit.customer.deposits.filter(
             product=deposit.product,
             is_fulfilled=False

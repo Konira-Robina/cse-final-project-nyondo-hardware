@@ -25,7 +25,7 @@
     --info:           #3b82f6;
 }
 
-/* ── Reset & Core Structural Layout ──────────────────────────────────────── */
+/*  Structural Layout  */
 * { 
     box-sizing: border-box; 
 }
@@ -69,7 +69,7 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: 700;
 }
 
-/* ── Form Inputs & Clear Focus States ────────────────────────────────────── */
+/* Form Inputs & Clear Focus States  */
 input,
 select,
 textarea,
@@ -281,7 +281,7 @@ label, .form-label {
     color: var(--accent-gold);
 }
 
-/* ── Compact & Balanced Dashboard Cards ──────────────────────────────────── */
+/*  Compact & Balanced Dashboard Cards  */
 .card {
     border: 2px solid var(--text-dark);
     border-radius: 12px;
@@ -349,7 +349,7 @@ label, .form-label {
     color: var(--accent-gold) !important; /* Golden pop for sales valuations */
 }
 
-/* ── Clear, Readable Light Theme Data Tables ──────────────────────────────── */
+/*  Clear, Readable Light Theme Data Tables*/
 .table {
     width: 100%;
     border-collapse: separate;
@@ -391,7 +391,7 @@ label, .form-label {
     border-bottom: none;
 }
 
-/* ── Custom Functional Interface Buttons ──────────────────────────────────── */
+/* Custom Functional Interface Buttons */
 .btn-primary {
     background: var(--accent-copper);
     border-color: var(--accent-copper);
@@ -419,7 +419,7 @@ label, .form-label {
     color: var(--white);
 }
 
-/* ── System Alerts & Indicators ──────────────────────────────────────────── */
+/*  System Alerts & Indicators */
 .badge.bg-warning { background: var(--accent-gold) !important; color: var(--text-dark) !important; font-weight: 700; }
 .badge.bg-success { background: var(--success) !important; color: var(--white); font-weight: 700; }
 .badge.bg-danger  { background: var(--danger)  !important; color: var(--white); font-weight: 700; }
@@ -435,14 +435,14 @@ label, .form-label {
 }
 
 .alert {
-    animation: fade-out 1s ease forwards;
+    animation: fade-out 1.5s ease forwards;
     overflow: hidden;
     border: 2px solid var(--text-dark);
     font-weight: 600;
     border-radius: 10px;
 }
 
-/* ── Dropdown Controls & Alerts Bell ─────────────────────────────────────── */
+/*  Dropdown Controls & Alerts Bell */
 .notif-bell {
     background: rgba(255, 255, 255, 0.05);
     color: var(--text-light);
@@ -527,7 +527,7 @@ label, .form-label {
     background: var(--accent-gold);
 }
 
-/* ── Pure CSS Layout Collapse Mechanism ──────────────────────────────────── */
+/*  Layout  */
 .nav-tog { display: none; }
 
 .nav-tog:checked ~ .wrapper #sidebar,
@@ -557,7 +557,7 @@ label, .form-label {
     margin: 0;
 }
 
-/* ── Layout Media Queries ────────────────────────────────────────────────── */
+/*  Layout Media Queries  */
 @media (max-width: 991px) {
     #sidebar { left: -var(--sidebar-width); }
     #sidebar.collapsed { left: 0; width: var(--sidebar-width); }
@@ -724,12 +724,12 @@ h4.fw-bold {
     color: var(--white) !important;
 }
 
-/* ── Filter Card Form Controls ───────────────────────────────────────────── */
+/* ── Filter Card Form Controls  */
 .card .card-body form {
     background: transparent;
 }
 
-/* ── Compact Metric Stat Cards ───────────────────────────────────────────── */
+/* Compact Metric Stat Cards  */
 .stat-card {
     display: flex;
     align-items: center;
@@ -777,7 +777,7 @@ h4.fw-bold {
     flex-shrink: 0;
 }
 
-/* ── Total Financial Valuations Display Cards ────────────────────────────── */
+/*  Total Financial Valuations Display Cards */
 .card.text-center {
     border: 2px solid var(--text-dark);
     background-color: var(--white);
@@ -802,7 +802,7 @@ h4.fw-bold {
     color: var(--accent-copper) !important;
 }
 
-/* ── High-Contrast Stock Data Tables ─────────────────────────────────────── */
+/*  High-Contrast Stock Data Tables*/
 .card-header {
     font-family: 'Segoe UI', system-ui, sans-serif;
     text-transform: none;
@@ -824,7 +824,7 @@ h4.fw-bold {
     text-decoration: underline !important;
 }
 
-/* ── Dynamic System Print Media Rules ────────────────────────────────────── */
+/*  Dynamic System Print Media Rules  */
 @media print {
     /* Strip body padding, background patterns, and utility containers cleanly */
     body, .main, #content, .page-content {

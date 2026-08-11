@@ -127,7 +127,7 @@ def individual_progress_percent(self):
     """
     Shows what percentage THIS specific deposit
     contributed towards the target.
-    Used for historical display — not cumulative.
+    Used for historical display  not cumulative.
     """
     if self.target_amount <= 0:
         return 0
