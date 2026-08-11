@@ -27,7 +27,7 @@ DEBUG = False
 
     # PythonAnywhere domain
 ALLOWED_HOSTS = [
-    'yourusername.pythonanywhere.com',
+    'robina23.pythonanywhere.com',
     'localhost',
     '127.0.0.1',
 ]
@@ -135,7 +135,7 @@ STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 LOGIN_URL = '/accounts/login/'
 LOGIN_REDIRECT_URL = '/dashboard/'
-LOGOUT_REDIRECT_URL = '/' 
+LOGOUT_REDIRECT_URL = '/'
 
 import os
 # Secret key — use environment variable in production
