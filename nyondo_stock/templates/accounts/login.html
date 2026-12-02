@@ -36,11 +36,22 @@
         </div>
 
         <div class="mb-4">
-            <label class="form-label">Password</label>
-            <input type="password"
+            <label for="login-password" class="form-label">Password</label>
+            <div class="input-group">
+                <input id="login-password"
+                   type="password"
                    name="password"
                    class="form-control {% if form.password.errors %}is-invalid{% endif %}"
                    placeholder="Enter password">
+                <button id="toggle-password"
+                        class="btn btn-outline-secondary"
+                        type="button"
+                        aria-label="Show password"
+                        aria-controls="login-password"
+                        aria-pressed="false">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                </button>
+            </div>
             {% if form.password.errors %}
             <div class="invalid-feedback">{{ form.password.errors.0 }}</div>
             {% endif %}
@@ -51,4 +62,22 @@
         </button>
     </form>
 </div>
+
+<script>
+    const passwordInput = document.getElementById('login-password');
+    const passwordToggle = document.getElementById('toggle-password');
+    const passwordToggleIcon = passwordToggle.querySelector('i');
+
+    passwordToggle.addEventListener('click', () => {
+        const isPasswordHidden = passwordInput.type === 'password';
+        passwordInput.type = isPasswordHidden ? 'text' : 'password';
+        passwordToggle.setAttribute('aria-pressed', String(isPasswordHidden));
+        passwordToggle.setAttribute(
+            'aria-label',
+            isPasswordHidden ? 'Hide password' : 'Show password'
+        );
+        passwordToggleIcon.classList.toggle('fa-eye', !isPasswordHidden);
+        passwordToggleIcon.classList.toggle('fa-eye-slash', isPasswordHidden);
+    });
+</script>
 {% endblock auth_content %}
