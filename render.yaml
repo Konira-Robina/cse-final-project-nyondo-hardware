@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nyondo-stock
+    runtime: python
+    plan: free
+    rootDir: nyondo_stock
+    buildCommand: ./build.sh
+    startCommand: gunicorn nyondo_stock.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: SECRET_KEY
+        generateValue: true
+      - key: RENDER
+        value: true
